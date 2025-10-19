@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Meal Planner</title>
+    <link rel="stylesheet" href="meal_planner.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-utensils"></i> Smart Meal Planner</h1>
+                <p>Enter your available ingredients and discover delicious meals you can make!</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Ingredient Input Section -->
+            <section class="ingredient-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-basket"></i> What's in your kitchen?</h2>
+                    <p>Add ingredients you have available</p>
+                </div>
+                
+                <div class="ingredient-input-container">
+                    <div class="input-group">
+                        <input type="text" id="ingredientInput" placeholder="Type an ingredient (e.g., chicken, rice, tomatoes)" autocomplete="off">
+                        <button id="addIngredient" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Add Buttons -->
+                    <div class="quick-add-section">
+                        <h3>Quick Add Common Ingredients:</h3>
+                        <div class="quick-add-buttons" id="quickAddButtons">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Selected Ingredients Display -->
+                <div class="selected-ingredients">
+                    <h3>Your Ingredients:</h3>
+                    <div id="ingredientList" class="ingredient-list">
+                        <p class="no-ingredients">No ingredients added yet. Start typing above!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meal Suggestions Section -->
+            <section class="suggestions-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-lightbulb"></i> Meal Suggestions</h2>
+                    <div class="header-buttons">
+                        <button id="findMeals" class="btn btn-success" disabled>
+                            <i class="fas fa-search"></i> Find Meals
+                        </button>
+                        <button id="viewSaved" class="btn btn-secondary">
+                            <i class="fas fa-bookmark"></i> Saved Recipes
+                        </button>
+                    </div>
+                </div>
+
+                <div id="mealResults" class="meal-results">
+                    <div class="welcome-message">
+                        <i class="fas fa-arrow-up"></i>
+                        <p>Add some ingredients above and click "Find Meals" to see suggestions!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Saved Recipes Modal -->
+        <div id="savedRecipesModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-bookmark"></i> Saved Recipes</h2>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="savedRecipesList" class="saved-recipes-list">
+                        <div class="no-saved-recipes">
+                            <i class="fas fa-bookmark"></i>
+                            <p>No saved recipes yet. Save some recipes to see them here!</p>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="exportRecipes" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export Recipes
+                        </button>
+                        <button id="importRecipes" class="btn btn-secondary">
+                            <i class="fas fa-upload"></i> Import Recipes
+                        </button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Smart Meal Planner. Made with <i class="fas fa-heart"></i> for food lovers.</p>
+        </footer>
+    </div>
+
+    <!-- AI Chatbot -->
+    <div id="chatbotContainer" class="chatbot-container">
+        <!-- Chat Toggle Button -->
+        <button id="chatToggle" class="chat-toggle">
+            <i class="fas fa-robot"></i>
+            <span class="chat-toggle-text">AI Assistant</span>
+        </button>
+
+        <!-- Chat Interface -->
+        <div id="chatInterface" class="chat-interface">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <h3>AI Meal Assistant</h3>
+                        <p>Ask me anything about cooking!</p>
+                    </div>
+                </div>
+                <button id="chatClose" class="chat-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="chat-messages">
+                <div class="chat-message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <p>Hi! I'm your AI meal planning assistant. I can help you with:</p>
+                        <ul>
+                            <li>Recipe suggestions based on your ingredients</li>
+                            <li>Cooking tips and techniques</li>
+                            <li>Nutritional advice</li>
+                            <li>Meal planning strategies</li>
+                        </ul>
+                        <p>What would you like to know?</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" placeholder="Ask me anything about cooking..." autocomplete="off">
+                    <button id="chatSend" class="chat-send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="chat-suggestions">
+                    <button class="suggestion-btn" data-suggestion="What can I make with chicken and rice?">What can I make with chicken and rice?</button>
+                    <button class="suggestion-btn" data-suggestion="How do I store fresh vegetables?">How do I store fresh vegetables?</button>
+                    <button class="suggestion-btn" data-suggestion="Give me healthy breakfast ideas">Give me healthy breakfast ideas</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="meal_planner.js"></script>
+</body>
+</html>
